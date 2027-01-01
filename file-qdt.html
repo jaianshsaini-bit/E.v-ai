@@ -1,0 +1,109 @@
+
+
+  <div id="devices" class="panel">
+    <h3>Connected devices</h3>
+    <div id="dev-list"><div class="dev-type" style="text-align:center;padding:10px;">Say "scan devices" to find any.</div></div>
+  </div>
+
+  <div id="cam-panel" class="panel">
+    <h3>Surveillance</h3>
+    <div id="cam-list"><div class="dev-type" style="text-align:center;padding:10px;">Say "scan cameras" or add one below.</div></div>
+    <div class="frm">
+      <input id="cam-name" placeholder="name (porch)">
+      <input id="cam-host" placeholder="host (192.168.1.64)">
+      <div class="row2">
+        <input id="cam-user" placeholder="user">
+        <input id="cam-pass" type="password" placeholder="pass">
+      </div>
+      <input id="cam-snap" placeholder="snapshot path (optional)">
+      <input id="cam-stream" placeholder="mjpeg path (optional)">
+      <div class="row2">
+        <button class="mini" id="cam-scan">scan</button>
+        <button class="mini" id="cam-add">add</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wifi-panel" class="panel">
+    <h3>WiFi</h3>
+    <div class="frm" style="margin-top:0">
+      <input id="helper-url" placeholder="helper url (192.168.x.x:8899)">
+      <div class="row2">
+        <select id="wifi-iface"><option>iface</option></select>
+        <button class="mini" id="wifi-helper">connect</button>
+      </div>
+      <div class="row2">
+        <button class="mini" id="wifi-scan">scan</button>
+        <button class="mini" id="wifi-gw">router</button>
+        <button class="mini warn" id="wifi-stop">stop</button>
+      </div>
+    </div>
+    <div id="wifi-found"></div>
+    <h3 style="margin-top:10px">Saved</h3>
+    <div id="wifi-list"><div class="dev-type" style="text-align:center;padding:8px;">none</div></div>
+    <div class="frm">
+      <input id="wifi-ssid" placeholder="ssid">
+      <input id="wifi-pass" type="password" placeholder="password">
+      <div class="row2">
+        <button class="mini" id="wifi-stat">status</button>
+        <button class="mini" id="wifi-save">save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cam-view">
+    <div class="bar">
+      <div class="title" id="cam-title">camera</div>
+      <button class="mini" id="cam-live">live</button>
+      <button class="mini" id="cam-snapshot">snapshot</button>
+      <button class="mini" id="cam-onvif">onvif</button>
+      <button class="mini" id="cam-ask">ask</button>
+      <button class="mini warn" id="cam-close">close</button>
+    </div>
+    <div class="stage"><img id="cam-stage" alt="camera stream"></div>
+    <div class="foot" id="cam-foot"></div>
+  </div>
+
+  <div id="qr-modal">
+    <div class="box">
+      <div class="dev-name" id="qr-ssid">ssid</div>
+      <img id="qr-img" alt="wifi join qr">
+      <div class="txt" id="qr-txt"></div>
+      <button class="mini" id="qr-close">close</button>
+    </div>
+  </div>
+
+  <div id="preview-wrap">
+    <video id="preview" autoplay="" playsinline="" muted=""></video>
+  </div>
+
+  <div id="flash"></div>
+
+  <div id="key-modal">
+    <div class="box">
+      <h2>API key</h2>
+      <label for="key-provider">Provider</label>
+      <select id="key-provider">
+        <option value="gemini">Gemini</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="custom">Custom</option>
+      </select>
+      <label for="key-value">Key</label>
+      <input id="key-value" type="password" placeholder="paste your API key" autocomplete="off">
+      <div class="row">
+        <button id="key-cancel">Cancel</button>
+        <button id="key-save" class="primary">Save</button>
+      </div>
+      <div class="hint" id="key-hint">Stored only in this browser. Used for both vision and text answers.</div>
+    </div>
+  </div>
+
+  <canvas id="orb" width="300" height="300"></canvas>
+  <div id="label">E.V</div>
+  <div id="status">tap to talk</div>
+  <div id="log"></div>
+
+
+
